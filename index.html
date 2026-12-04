@@ -25,7 +25,7 @@ button:hover,.b:hover{background:var(--sf2)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
 .ib{width:38px;height:38px;padding:0;border-radius:11px}.ib.sm{width:34px;height:34px;border-radius:9px}
 .pr{background:var(--pr);border-color:var(--pr);color:var(--on);font-weight:600}.pr:hover{background:var(--pr);filter:brightness(1.07)}
-.t{background:var(--pt);border-color:transparent;color:var(--pr);font-weight:600}.dg{color:var(--dg)}.rd{color:var(--dg)}.ok{color:var(--ok)}.og{color:var(--or)}
+.t{background:var(--pt);border-color:transparent;color:var(--pr);font-weight:600}.tr{background:color-mix(in srgb,var(--dg) 12%,transparent);border-color:transparent;color:var(--dg);font-weight:600}.tr:hover{background:color-mix(in srgb,var(--dg) 20%,transparent)}.dg{color:var(--dg)}.rd{color:var(--dg)}.ok{color:var(--ok)}.og{color:var(--or)}
 input,select,textarea{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--sf);color:var(--tx)}
 input[type=checkbox]{width:auto;accent-color:var(--pr)}textarea{min-height:76px}
 label{display:block;margin:0 0 12px;color:var(--mu);font-size:13px;font-weight:500}label input,label select,label textarea{margin-top:5px}
@@ -39,11 +39,11 @@ label{display:block;margin:0 0 12px;color:var(--mu);font-size:13px;font-weight:5
 .sub{display:inline-flex;gap:6px;align-items:center;color:var(--mu);font-size:13px;flex-wrap:wrap}.sub svg{opacity:.85}.mu{color:var(--mu);font-size:13px}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;background:hsl(var(--h) 52% 45%);flex:none}
 .av.s{width:26px;height:26px;font-size:12px;border:2px solid var(--sf);margin-inline-start:-8px}.stk{display:flex;padding-inline-start:8px}
-.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border-radius:11px;overflow:hidden}.ms.two{grid-template-columns:1fr 1fr}
+.ft .sp{flex:1}.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border-radius:11px;overflow:hidden}.ms.two{grid-template-columns:1fr 1fr}
 .ms div{background:var(--sf2);padding:8px 11px}.ms small{display:block;color:var(--mu);font-size:11.5px}.ms b{font-size:14px}
 .pb{height:6px;background:var(--sf2);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ok);border-radius:9px}.pb.a i{background:var(--pr)}
 .ft{display:flex;align-items:center;gap:8px}
-.ac{display:flex;gap:6px;align-items:center;margin-top:6px}.card>.ac{border-top:1px solid var(--bd);padding-top:12px;margin-top:auto}.ac .sp{flex:1}
+.ac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.card>.ac{border-top:1px solid var(--bd);padding-top:12px;margin-top:auto}.ac .sp{flex:1}
 .ch{--c:var(--mu);display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
 .ch i{width:6px;height:6px;border-radius:50%;background:var(--c)}
 .s-new{--c:var(--pr)}.s-progress{--c:var(--wa)}.s-review{--c:#a855f7}.s-done{--c:var(--ok)}.s-hold{--c:var(--mu)}.late{--c:var(--dg)}
@@ -59,7 +59,7 @@ label{display:block;margin:0 0 12px;color:var(--mu);font-size:13px;font-weight:5
 th,td{padding:10px;text-align:start;border-bottom:1px solid var(--bd);white-space:nowrap}tr:last-child td{border:0}tr.tot td{font-weight:700;background:var(--sf2)}
 .cols .pn{margin-bottom:0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .bl{display:grid;gap:14px}.bl>div>div{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:5px}
-.sg{display:inline-flex;background:var(--sf2);border-radius:11px;padding:3px}.sg button{border:0;background:none;padding:6px 18px;border-radius:9px;color:var(--mu)}.sg .on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
+.sg{max-width:100%;overflow-x:auto;display:inline-flex;background:var(--sf2);border-radius:11px;padding:3px}.sg button{border:0;background:none;padding:6px 18px;border-radius:9px;color:var(--mu)}.sg .on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
 .em{grid-column:1/-1;text-align:center;padding:52px 16px;color:var(--mu)}.em .ti{margin:0 auto 12px}
 dialog{border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);width:min(460px,94vw);padding:20px}dialog::backdrop{background:#0009}
 dialog h3{margin:0 0 16px;font-size:18px}dialog input,dialog select,dialog textarea{background:var(--bg)}dialog .ac{justify-content:flex-start;margin-top:16px}
@@ -127,7 +127,7 @@ folder:'<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1
 refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
 trend:'<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
-x:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',chev:'<path d="m6 9 6 6 6-6"/>',cl:'<path d="m15 6-6 6 6 6"/>',cr:'<path d="m9 6 6 6-6 6"/>'};
+receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',chev:'<path d="m6 9 6 6 6-6"/>',cl:'<path d="m15 6-6 6 6 6"/>',cr:'<path d="m9 6 6 6-6 6"/>'};
 const ic=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#12163a"/><path d="M32 16 46.8 24.5 32 33 17.2 24.5z" fill="#eef0ff"/><path d="M46.8 24.5v17L32 50V33z" fill="#5b6cff"/><g fill="none" stroke="#aab4ff" stroke-linejoin="round" stroke-linecap="round"><path d="M17.2 24.5 32 33v17l-14.8-8.5z" stroke-width="1.6"/><path d="M24.6 28.8v17M17.2 33l14.8 8.5" stroke-width="1" opacity=".7"/></g></svg>`;
 $('#br').innerHTML=LOGO(42)+'<div><b>مشاريع الرندر</b><small>إدارة وحسابات</small></div>';
@@ -141,7 +141,10 @@ CREATE TABLE IF NOT EXISTS staff(id INTEGER PRIMARY KEY,name TEXT,role TEXT,phon
 CREATE TABLE IF NOT EXISTS projects(id INTEGER PRIMARY KEY,title TEXT,client_id INTEGER,price REAL DEFAULT 0,status TEXT DEFAULT 'new',start TEXT,due TEXT,notes TEXT);
 CREATE TABLE IF NOT EXISTS assign(id INTEGER PRIMARY KEY,project_id INTEGER,staff_id INTEGER,pay REAL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS payments(id INTEGER PRIMARY KEY,project_id INTEGER,amount REAL,method TEXT,date TEXT,notes TEXT);
-CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT);`;
+CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT);
+CREATE TABLE IF NOT EXISTS exp_project(id INTEGER PRIMARY KEY,project_id INTEGER,category TEXT,title TEXT,amount REAL,date TEXT,notes TEXT);
+CREATE TABLE IF NOT EXISTS exp_general(id INTEGER PRIMARY KEY,category TEXT,title TEXT,amount REAL,date TEXT,notes TEXT);
+CREATE TABLE IF NOT EXISTS exp_staff(id INTEGER PRIMARY KEY,staff_id INTEGER,kind TEXT,amount REAL,date TEXT,notes TEXT);`;
 /* ---------- idb / sqlite ---------- */
 const idb=(m,k,v)=>new Promise(r=>{const o=indexedDB.open('rpm',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>r();
  o.onsuccess=()=>{const s=o.result.transaction('s',m=='get'?'readonly':'readwrite').objectStore('s'),q=m=='get'?s.get(k):s.put(v,k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}});
@@ -172,7 +175,7 @@ async function act(a,D){
  else if(a=='exp'){const u=URL.createObjectURL(new Blob([db.export()]));Object.assign(document.createElement('a'),{href:u,download:'render-projects.sqlite'}).click();setTimeout(()=>URL.revokeObjectURL(u),999)}
  else if(a=='push')push();else if(a=='force')push(true);else if(a=='pull')pull();
  else if(a=='rm'){if(D.id=='p')ry--;else if(D.id=='n')ry++;else rm=D.id;render()}else if(a=='print')print();
- else if(a=='add')form(D.e);else if(a=='edit')form(D.e,D.id);else if(a=='del')del(D.e,D.id);else if(a=='pay')form('payments',0,{project_id:D.id});else if(a=='x')$('#dlg').close();else if(a=='pk')pkOpen(D.n);else if(a=='pkx')$('#pk').close();else if(a=='pkp')PK.onPick(D.id);else if(a=='pkg'){PK.pg+=+D.id;pkl()}else if(a=='pkadd')pka();else if(a=='pkb')pkr();else if(a=='ac'){localStorage.ac=D.id;ac();render()}}
+ else if(a=='add')form(D.e);else if(a=='edit')form(D.e,D.id);else if(a=='del')del(D.e,D.id);else if(a=='pay')form('payments',0,{project_id:D.id});else if(a=='x')$('#dlg').close();else if(a=='pk')pkOpen(D.n);else if(a=='pkx')$('#pk').close();else if(a=='pkp')PK.onPick(D.id);else if(a=='pkg'){PK.pg+=+D.id;pkl()}else if(a=='pkadd')pka();else if(a=='pkb')pkr();else if(a=='ac'){localStorage.ac=D.id;ac();render()}else if(a=='et'){et=D.id;render()}else if(a=='pexp')form('exp_project',0,{project_id:D.id});else if(a=='sexp')form('exp_staff',0,{staff_id:D.id})}
 /* ---------- sync ---------- */
 const hd=s=>({authorization:'Bearer '+s.tok});
 async function push(force){const s=SY();try{const r=await fetch(s.url+'/db',{method:'PUT',headers:{...hd(s),'x-base':s.ts||'0',...(force?{'x-force':'1'}:{})},body:db.export()});
@@ -192,21 +195,22 @@ const sb=(i,t)=>`<span class="sub">${ic(i,15)}${t}</span>`;
 const cl=v=>v>0?'ok':v<0?'rd':'',rc=v=>v>0?'og':v<0?'rd':'ok';
 const K=(i,c,l,v,x='')=>`<div class="k"><span class="ti" style="--c:${c}">${ic(i,22)}</span><div><small>${l}</small><b class="${x}">${v}</b></div></div>`;
 const dl=p=>{if(!p.due||p.status=='done')return'';const d=Math.ceil((new Date(p.due)-new Date(today()))/864e5);return d<0?chip('متأخر '+(-d)+' يوم','late'):chip('بعد '+d+' يوم',d<=7?'s-progress':'s-hold')};
-const PQ=`SELECT p.*,c.name cn,IFNULL((SELECT SUM(amount) FROM payments WHERE project_id=p.id),0) paid,(SELECT group_concat(s.name,'|') FROM assign a JOIN staff s ON s.id=a.staff_id WHERE a.project_id=p.id) team FROM projects p LEFT JOIN clients c ON c.id=p.client_id`;
+const PQ=`SELECT p.*,c.name cn,IFNULL((SELECT SUM(amount) FROM payments WHERE project_id=p.id),0) paid,(SELECT group_concat(s.name,'|') FROM assign a JOIN staff s ON s.id=a.staff_id WHERE a.project_id=p.id) team,IFNULL((SELECT SUM(amount) FROM exp_project WHERE project_id=p.id),0) ex FROM projects p LEFT JOIN clients c ON c.id=p.client_id`;
 const prow=p=>{const rem=p.price-p.paid,pc=p.price?Math.min(100,p.paid/p.price*100):0,tt=(p.team||'').split('|').filter(Boolean);
  return `<div class="hd"><div><b>${h(p.title)}</b>${sb('users',h(p.cn||'بدون زبون'))}</div>${chip(ST[p.status]||'','s-'+p.status)}</div>
-<div class="ft">${sb('calendar',p.due||'بدون موعد')}${dl(p)}</div>
+<div class="ft">${sb('calendar',p.due||'بدون موعد')}${dl(p)}${p.ex>0?`<span class="sp"></span>${sb('receipt','مصروفات '+m$(p.ex))}`:''}</div>
 <div class="ms"><div><small>العقد</small><b>${m$(p.price)}</b></div><div><small>المدفوع</small><b class="ok">${m$(p.paid)}</b></div><div><small>المتبقي</small><b class="${rc(rem)}">${m$(rem)}</b></div></div>
 <div class="pb"><i style="width:${pc}%"></i></div>
 <div class="ft">${tt.length?`<div class="stk">${tt.slice(0,4).map(n=>av(n,'s')).join('')}</div><span class="mu">${h(tt.slice(0,2).join('، '))}${tt.length>2?' +'+(tt.length-2):''}</span>`:'<span class="mu">لم يُكلَّف أحد بعد</span>'}</div>`};
 const E={
-projects:{t:'المشاريع',f:[['title','اسم المشروع','text',1],['client_id','الزبون','ref:clients',1],['price','قيمة العقد','number',1],['status','الحالة','opt:status',1],['start','تاريخ البدء','date'],['due','موعد التسليم','date'],['notes','ملاحظات','area']],q:PQ+' ORDER BY p.id DESC',r:prow,x:p=>`<button class="t" data-a="pay" data-id="${p.id}">${ic('plus',16)}دفعة</button>`},
+projects:{t:'المشاريع',f:[['title','اسم المشروع','text',1],['client_id','الزبون','ref:clients',1],['price','قيمة العقد','number',1],['status','الحالة','opt:status',1],['start','تاريخ البدء','date'],['due','موعد التسليم','date'],['notes','ملاحظات','area']],q:PQ+' ORDER BY p.id DESC',r:prow,x:p=>`<button class="t" data-a="pay" data-id="${p.id}">${ic('plus',16)}دفعة</button><button class="tr" data-a="pexp" data-id="${p.id}">${ic('receipt',16)}مصروف</button>`},
 clients:{t:'الزبائن',f:[['name','الاسم','text',1],['phone','الهاتف','tel'],['email','البريد','email'],['notes','ملاحظات','area']],
  q:`SELECT c.*,(SELECT COUNT(*) FROM projects WHERE client_id=c.id) n,(SELECT IFNULL(SUM(price),0) FROM projects WHERE client_id=c.id) tot,(SELECT IFNULL(SUM(y.amount),0) FROM payments y JOIN projects p ON p.id=y.project_id WHERE p.client_id=c.id) paid FROM clients c ORDER BY c.id DESC`,
  r:c=>`<div class="hd">${av(c.name)}<div><b>${h(c.name)}</b><span class="sub">${sb('phone',h(c.phone||'—'))}${c.email?sb('mail',h(c.email)):''}</span></div></div><div class="ms"><div><small>المشاريع</small><b>${c.n}</b></div><div><small>العقود</small><b>${m$(c.tot)}</b></div><div><small>المتبقي</small><b class="${rc(c.tot-c.paid)}">${m$(c.tot-c.paid)}</b></div></div>`},
 staff:{t:'الموظفون',f:[['name','الاسم','text',1],['role','التخصص (مودلر، إضاءة…)','text'],['phone','الهاتف','tel'],['notes','ملاحظات','area']],
- q:`SELECT s.*,(SELECT COUNT(*) FROM assign WHERE staff_id=s.id) n,(SELECT IFNULL(SUM(pay),0) FROM assign WHERE staff_id=s.id) tot FROM staff s ORDER BY s.id DESC`,
- r:s=>`<div class="hd">${av(s.name)}<div><b>${h(s.name)}</b>${sb('phone',h(s.phone||'—'))}</div>${s.role?chip(h(s.role),'',0):''}</div><div class="ms two"><div><small>المشاريع</small><b>${s.n}</b></div><div><small>إجمالي الأجور</small><b>${m$(s.tot)}</b></div></div>`},
+ q:`SELECT s.*,(SELECT COUNT(*) FROM assign WHERE staff_id=s.id) n,(SELECT IFNULL(SUM(pay),0) FROM assign WHERE staff_id=s.id) tot,(SELECT IFNULL(SUM(amount),0) FROM exp_staff WHERE staff_id=s.id) pd FROM staff s ORDER BY s.id DESC`,
+ r:s=>`<div class="hd">${av(s.name)}<div><b>${h(s.name)}</b><span class="sub">${sb('phone',h(s.phone||'—'))}${sb('cube',s.n+' مشاريع')}</span></div>${s.role?chip(h(s.role),'',0):''}</div><div class="ms"><div><small>المستحق</small><b>${m$(s.tot)}</b></div><div><small>مدفوع وسحوبات</small><b class="rd">${m$(s.pd)}</b></div><div><small>المتبقي له</small><b class="${rc(s.tot-s.pd)}">${m$(s.tot-s.pd)}</b></div></div>`,
+ x:s=>`<button class="tr" data-a="sexp" data-id="${s.id}">${ic('receipt',16)}أجر / سحب</button>`},
 assign:{t:'التكليفات',f:[['project_id','المشروع','ref:projects',1],['staff_id','الموظف','ref:staff',1],['pay','أجر الموظف على المشروع','number']],
  q:`SELECT a.*,p.title pt,s.name sn FROM assign a LEFT JOIN projects p ON p.id=a.project_id LEFT JOIN staff s ON s.id=a.staff_id ORDER BY a.id DESC`,
  r:a=>`<div class="hd">${av(a.sn)}<div><b>${h(a.sn||'—')}</b>${sb('cube',h(a.pt||'—'))}</div>${chip(m$(a.pay),'',0)}</div>`},
@@ -223,48 +227,68 @@ const COF=()=>{const c=co(),f=(i,l,v,x='')=>`<label>${l}<input id="${i}" value="
  return `<p class="mu" style="margin-top:0">يظهر الاسم في رسالة الترحيب، وتظهر كل البيانات في رأس الطباعة.</p>${f('co-name','اسم الشركة',c.n)}${f('co-addr','العنوان',c.a)}${f('co-phone','الهاتف',c.p,'type="tel" dir="ltr" style="text-align:right"')}${f('co-mail','البريد الإلكتروني',c.e,'type="email" dir="ltr" style="text-align:right"')}`};
 const ACS=['#4f5bff','#0ea5e9','#14b8a6','#16a34a','#f59e0b','#ef4444','#ec4899','#8b5cf6'];
 const ACF=()=>{const c=localStorage.ac||'#4f5bff';return `<div class="ft" style="flex-wrap:wrap;gap:10px">${ACS.map(x=>`<button class="sw ${x==c?'on':''}" data-a="ac" data-id="${x}" style="background:${x}" aria-label="${x}"></button>`).join('')}<label class="b" style="gap:8px">لون مخصص<input id="acc" type="color" value="${c}" style="width:34px;height:26px;padding:0;border:0;background:none"></label></div>`};
-const N=[['home','الرئيسية','home',1],['projects','المشاريع','cube',1],['payments','الدفعات','wallet',1],['rep','التقارير','chart',1],['clients','الزبائن','users'],['staff','الموظفون','briefcase'],['assign','التكليفات','link'],['set','الإعدادات','sliders']];
+OPT.cp=['برمجيات وإضافات','موديلات وخامات','رندر سحابي','خدمات خارجية','مواصلات','أخرى'].map(x=>[x,x]);
+OPT.cg=['إيجار','كهرباء وإنترنت','اشتراكات برمجيات','معدات وصيانة','تسويق وإعلان','ضرائب ورسوم','أخرى'].map(x=>[x,x]);
+OPT.kind=[['wage','أجر'],['draw','سحب / سلفة']];
+const exr=(i,t,s,e,ch)=>`<div class="hd"><span class="ti" style="--c:var(--dg)">${ic(i)}</span><div><b>${t}</b>${s}</div>${ch}</div><div class="ft"><b class="rd">${m$(e.amount)}</b><span class="sp"></span>${sb('calendar',e.date||'')}</div>${e.notes?`<div class="mu">${h(e.notes)}</div>`:''}`;
+E.exp_project={t:'مصروفات المشاريع',f:[['project_id','المشروع','ref:projects',1],['category','الفئة','opt:cp',1],['title','البيان','text',1],['amount','المبلغ','number',1],['date','التاريخ','date',1],['notes','ملاحظات','area']],
+ q:`SELECT e.*,p.title pt FROM exp_project e LEFT JOIN projects p ON p.id=e.project_id ORDER BY e.date DESC,e.id DESC`,
+ r:e=>exr('cube',h(e.title),sb('cube',h(e.pt||'—')),e,chip(h(e.category||'—'),'',0))};
+E.exp_general={t:'المصروفات العامة',f:[['category','الفئة','opt:cg',1],['title','البيان','text',1],['amount','المبلغ','number',1],['date','التاريخ','date',1],['notes','ملاحظات','area']],
+ q:`SELECT * FROM exp_general ORDER BY date DESC,id DESC`,
+ r:e=>exr('receipt',h(e.title),'',e,chip(h(e.category||'—'),'',0))};
+E.exp_staff={t:'أجور وسحوبات الموظفين',f:[['staff_id','الموظف','ref:staff',1],['kind','النوع','opt:kind',1],['amount','المبلغ','number',1],['date','التاريخ','date',1],['notes','ملاحظات','area']],
+ q:`SELECT e.*,s.name sn FROM exp_staff e LEFT JOIN staff s ON s.id=e.staff_id ORDER BY e.date DESC,e.id DESC`,
+ r:e=>`<div class="hd">${av(e.sn)}<div><b>${h(e.sn||'—')}</b>${e.notes?`<span class="sub">${h(e.notes)}</span>`:''}</div>${chip(e.kind=='draw'?'سحب':'أجر',e.kind=='draw'?'s-progress':'s-done')}</div><div class="ft"><b class="rd">${m$(e.amount)}</b><span class="sp"></span>${sb('calendar',e.date||'')}</div>`};
+let et='exp_project';
+const ET=[['exp_project','مصروفات المشاريع'],['exp_general','مصروفات عامة'],['exp_staff','أجور وسحوبات']],sq=q=>all(q)[0].v;
+const stmt=()=>{const r=all(`SELECT s.name,IFNULL((SELECT SUM(pay) FROM assign WHERE staff_id=s.id),0) due,IFNULL((SELECT SUM(amount) FROM exp_staff WHERE staff_id=s.id AND kind='wage'),0) wg,IFNULL((SELECT SUM(amount) FROM exp_staff WHERE staff_id=s.id AND kind='draw'),0) dr FROM staff s ORDER BY s.name`);
+ return r.length?`<div class="pn"><h3>كشف حساب الموظفين</h3>${tb(['الموظف','المستحق من التكليفات','أجور مدفوعة','سحوبات','المتبقي له'],r.map(x=>{const v=x.due-x.wg-x.dr;return[h(x.name),m$(x.due),m$(x.wg),m$(x.dr),`<b class="${rc(v)}">${m$(v)}</b>`]}))}<p class="mu" style="margin:10px 0 0">المتبقي = المستحق − الأجور المدفوعة − السحوبات. البرتقالي: له مبلغ لدى الشركة، الأحمر: سحب أكثر من مستحقه، الأخضر: مسدَّد.</p></div>`:''};
+function expView(){const a=sq('SELECT IFNULL(SUM(amount),0) v FROM exp_project'),b=sq('SELECT IFNULL(SUM(amount),0) v FROM exp_general'),c=sq("SELECT IFNULL(SUM(amount),0) v FROM exp_staff WHERE kind='wage'"),d=sq("SELECT IFNULL(SUM(amount),0) v FROM exp_staff WHERE kind='draw'");
+ return `<div class="kp">${K('cube','var(--dg)','مصروفات المشاريع',m$(a),'rd')}${K('receipt','var(--dg)','مصروفات عامة',m$(b),'rd')}${K('users','var(--dg)','أجور الموظفين',m$(c),'rd')}${K('wallet','var(--dg)','سحوبات الموظفين',m$(d),'rd')}${K('chart','var(--dg)','إجمالي المصروفات',m$(a+b+c+d),'rd')}</div>
+<div class="tb2 np"><div class="sg">${ET.map(([k,l])=>`<button data-a="et" data-id="${k}" class="${k==et?'on':''}">${l}</button>`).join('')}</div></div>${et=='exp_staff'?stmt():''}${list(et)}`}
+const N=[['home','الرئيسية','home',1],['projects','المشاريع','cube',1],['payments','الدفعات','wallet',1],['exp','المصروفات','receipt'],['rep','التقارير','chart',1],['clients','الزبائن','users'],['staff','الموظفون','briefcase'],['assign','التكليفات','link'],['set','الإعدادات','sliders']];
 /* ---------- views ---------- */
 function render(){if(!db)return;const mo=view=='more'||N.some(n=>n[0]==view&&!n[3]);
  $('#nav').innerHTML=N.map(([k,l,i,m])=>`<button data-v="${k}" class="${m?'m ':''}${k==view?'on':''}">${ic(i)}<span>${l}</span></button>`).join('')+`<button data-v="more" class="mo ${mo?'on':''}">${ic('grid')}<span>المزيد</span></button>`;
  $('#pt').textContent=view=='more'?'المزيد':N.find(n=>n[0]==view)[1];prHead();
  $('#sync').innerHTML=SY().on&&SY().url?ic('cloud',15)+'مزامنة أونلاين':ic('db',15)+(handle?'ملف على الجهاز':'داخل المتصفح');
- $('#main').innerHTML=view=='home'?home():view=='rep'?rep():view=='set'?set():view=='more'?more():list(view)}
+ $('#main').innerHTML=view=='home'?home():view=='rep'?rep():view=='set'?set():view=='more'?more():view=='exp'?expView():list(view)}
 const more=()=>`<div class="gr">${N.filter(n=>!n[3]).map(([k,l,i])=>`<button class="card" data-v="${k}" style="flex-direction:row;align-items:center;text-align:start;font-size:16px"><span class="ti">${ic(i,22)}</span><b>${l}</b></button>`).join('')}</div>`;
-function list(k){const e=E[k],rows=all(e.q),i=N.find(n=>n[0]==k)[2];
- return `<div class="tb2"><div class="sr">${ic('search',18)}<input id="s" placeholder="بحث في ${e.t}…"></div><button class="ib" data-a="print" aria-label="طباعة">${ic('printer',18)}</button><button class="pr" data-a="add" data-e="${k}">${ic('plus',18)}إضافة</button></div><div class="gr">`+
+function list(k){const e=E[k],rows=all(e.q),i=(N.find(n=>n[0]==k)||[0,0,'receipt'])[2];
+ return `<div class="tb2"><button class="ib pr" data-a="add" data-e="${k}" aria-label="إضافة" title="إضافة">${ic('plus',18)}</button><div class="sr">${ic('search',18)}<input id="s" placeholder="بحث في ${e.t}…"></div><button class="ib pr" data-a="print" aria-label="طباعة" title="طباعة">${ic('printer',18)}</button></div><div class="gr">`+
  (rows.map(r=>`<div class="card" data-t="${h(Object.values(r).join(' '))}">${e.r(r)}<div class="ac">${e.x?e.x(r):''}<span class="sp"></span><button class="ib sm" data-a="edit" data-e="${k}" data-id="${r.id}" aria-label="تعديل">${ic('edit',16)}</button><button class="ib sm dg" data-a="del" data-e="${k}" data-id="${r.id}" aria-label="حذف">${ic('trash',16)}</button></div></div>`).join('')||
  `<div class="em"><span class="ti">${ic(i,22)}</span><p>لا توجد بيانات في ${e.t} بعد</p><button class="pr" data-a="add" data-e="${k}">${ic('plus',18)}إضافة أول سجل</button></div>`)+'</div>'}
 function home(){const t=today(),a=all(`SELECT IFNULL(SUM(price),0) c,IFNULL(SUM(status!='done'),0) act,IFNULL(SUM(due<? AND status!='done'),0) late FROM projects`,[t])[0],
  paid=all('SELECT IFNULL(SUM(amount),0) p FROM payments')[0].p,mp=all('SELECT IFNULL(SUM(amount),0) v FROM payments WHERE substr(date,1,7)=?',[t.slice(0,7)])[0].v,
- nc=all('SELECT COUNT(*) n FROM clients')[0].n,up=all(PQ+` WHERE p.status!='done' AND p.due IS NOT NULL ORDER BY p.due LIMIT 8`),pc=a.c?Math.min(100,paid/a.c*100):0,f=Math.round(pc/5);
+ nc=all('SELECT COUNT(*) n FROM clients')[0].n,me=all("SELECT (SELECT IFNULL(SUM(amount),0) FROM exp_project WHERE substr(date,1,7)=?)+(SELECT IFNULL(SUM(amount),0) FROM exp_general WHERE substr(date,1,7)=?)+(SELECT IFNULL(SUM(amount),0) FROM exp_staff WHERE substr(date,1,7)=?) v",[t.slice(0,7),t.slice(0,7),t.slice(0,7)])[0].v,up=all(PQ+` WHERE p.status!='done' AND p.due IS NOT NULL ORDER BY p.due LIMIT 8`),pc=a.c?Math.min(100,paid/a.c*100):0,f=Math.round(pc/5);
  return `${welcome()}<div class="hero"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end"><div><div class="mu">المحصَّل من قيمة العقود</div><div class="big">${pc.toFixed(0)}%</div></div>
 <div class="hs"><div><small>المدفوع</small><b class="ok">${m$(paid)}</b></div><div><small>المتبقي</small><b class="${rc(a.c-paid)}">${m$(a.c-paid)}</b></div><div><small>قيمة العقود</small><b>${m$(a.c)}</b></div></div></div>
 <div class="seg">${Array.from({length:20},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('')}</div></div>
-<div class="kp">${K('cube','var(--pr)','مشاريع نشطة',a.act)}${K('alert','var(--dg)','مشاريع متأخرة',a.late)}${K('trend','var(--ok)','دفعات هذا الشهر',m$(mp),'ok')}${K('users','var(--wa)','الزبائن',nc)}</div>
+<div class="kp">${K('cube','var(--pr)','مشاريع نشطة',a.act)}${K('alert','var(--dg)','مشاريع متأخرة',a.late)}${K('trend','var(--ok)','دفعات هذا الشهر',m$(mp),'ok')}${K('receipt','var(--dg)','مصروفات هذا الشهر',m$(me),'rd')}${K('users','var(--wa)','الزبائن',nc)}</div>
 <h2 class="sec">أقرب مواعيد التسليم</h2><div class="gr">${up.map(p=>`<div class="card">${prow(p)}</div>`).join('')||'<div class="em">لا توجد مشاريع قيد العمل.</div>'}</div>`}
 const tb=(c,r,t)=>`<div class="tw"><table><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map((x,i)=>`<tr${t&&i==r.length-1?' class="tot"':''}>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const bl=(r,k='')=>{if(!r.length)return'<p class="mu">لا توجد بيانات</p>';const mx=Math.max(1,...r.map(x=>x.v));return `<div class="bl">${r.map(x=>`<div><div><span>${h(x.k)}</span><b class="${k}">${m$(x.v)} <span class="mu">· ${x.c}</span></b></div><div class="pb a"><i style="width:${x.v/mx*100}%"></i></div></div>`).join('')}</div>`};
 const cp=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n);
-function rep(){const M=rm=='m',n=M?7:4,w=c=>M?`WHERE substr(${c},1,4)=?`:'',p=M?[''+ry]:[],g=q=>Object.fromEntries(all(q,p).map(r=>[r.k,r.v]));
- const R=g(`SELECT substr(date,1,${n}) k,SUM(amount) v FROM payments ${w('date')} GROUP BY k`),
- C=g(`SELECT substr(p.start,1,${n}) k,SUM(a.pay) v FROM assign a JOIN projects p ON p.id=a.project_id ${w('p.start')} GROUP BY k`),
- P=g(`SELECT substr(start,1,${n}) k,COUNT(*) v FROM projects ${w('start')} GROUP BY k`);
- const ks=[...new Set([...Object.keys(R),...Object.keys(C),...Object.keys(P)])].sort(),T=[0,0,0];
- const rows=ks.map(k=>{const a=R[k]||0,c=C[k]||0,q=P[k]||0;T[0]+=q;T[1]+=a;T[2]+=c;return[k,q,`<span class="${cl(a)}">${m$(a)}</span>`,m$(c),`<b class="${cl(a-c)}">${m$(a-c)}</b>`]});rows.push(['الإجمالي',T[0],`<span class="${cl(T[1])}">${m$(T[1])}</span>`,m$(T[2]),`<span class="${cl(T[1]-T[2])}">${m$(T[1]-T[2])}</span>`]);
+function rep(){const M=rm=='m',n=M?7:4,w=c=>M?`WHERE substr(${c},1,4)=?`:'',p=M?[''+ry]:[],g=q=>Object.fromEntries(all(q,p).map(r=>[r.k,r.v])),sg=(t,c)=>g(`SELECT substr(${c},1,${n}) k,SUM(amount) v FROM ${t} ${w(c)} GROUP BY k`);
+ const R=sg('payments','date'),EP=sg('exp_project','date'),EG=sg('exp_general','date'),ES=sg('exp_staff','date'),P=g(`SELECT substr(start,1,${n}) k,COUNT(*) v FROM projects ${w('start')} GROUP BY k`);
+ const ks=[...new Set([R,EP,EG,ES,P].flatMap(o=>Object.keys(o)))].sort(),X=k=>(EP[k]||0)+(EG[k]||0)+(ES[k]||0),T=[0,0,0,0,0];
+ const rows=ks.map(k=>{const a=R[k]||0,e1=EP[k]||0,e2=EG[k]||0,e3=ES[k]||0,q=P[k]||0,net=a-e1-e2-e3;T[0]+=q;T[1]+=a;T[2]+=e1;T[3]+=e2;T[4]+=e3;return[k,q,`<span class="${cl(a)}">${m$(a)}</span>`,m$(e1),m$(e2),m$(e3),`<b class="${cl(net)}">${m$(net)}</b>`]}),TE=T[2]+T[3]+T[4],TN=T[1]-TE;
+ rows.push(['الإجمالي',T[0],`<span class="${cl(T[1])}">${m$(T[1])}</span>`,m$(T[2]),m$(T[3]),m$(T[4]),`<span class="${cl(TN)}">${m$(TN)}</span>`]);
  const MT=all(`SELECT IFNULL(method,'—') k,SUM(amount) v,COUNT(*) c FROM payments ${w('date')} GROUP BY k ORDER BY v DESC`,p),
- SF=all(`SELECT s.name k,SUM(a.pay) v,COUNT(*) c FROM assign a JOIN staff s ON s.id=a.staff_id JOIN projects p ON p.id=a.project_id ${w('p.start')} GROUP BY s.id ORDER BY v DESC`,p),
+ EC=all(`SELECT k,SUM(v) v,COUNT(*) c FROM (SELECT IFNULL(category,'أخرى') k,amount v,date d FROM exp_project UNION ALL SELECT IFNULL(category,'أخرى'),amount,date FROM exp_general UNION ALL SELECT CASE kind WHEN 'draw' THEN 'سحوبات الموظفين' ELSE 'أجور الموظفين' END,amount,date FROM exp_staff) ${M?'WHERE substr(d,1,4)=?':''} GROUP BY k ORDER BY v DESC`,p),
+ SF=all(`SELECT s.name k,SUM(e.amount) v,COUNT(*) c FROM exp_staff e JOIN staff s ON s.id=e.staff_id ${w('e.date')} GROUP BY s.id ORDER BY v DESC`,p),
  CL=all(`SELECT c.name k,SUM(p.price) v,COUNT(*) c FROM projects p JOIN clients c ON c.id=p.client_id ${w('p.start')} GROUP BY c.id ORDER BY v DESC LIMIT 10`,p);
  let svg='<p class="mu">لا توجد بيانات لهذه الفترة</p>';
- if(ks.length){const W=Math.max(420,($('#main').clientWidth||900)-92),Hh=240,pl=46,pb=26,pt=10,bw=Math.min(28,(W-pl)/ks.length/3),mv=Math.max(1,...ks.map(k=>Math.max(R[k]||0,C[k]||0))),y=v=>pt+(Hh-pt-pb)*(1-v/mv);
+ if(ks.length){const W=Math.max(420,($('#main').clientWidth||900)-92),Hh=240,pl=46,pb=26,pt=10,bw=Math.min(28,(W-pl)/ks.length/3),mv=Math.max(1,...ks.map(k=>Math.max(R[k]||0,X(k)))),y=v=>pt+(Hh-pt-pb)*(1-v/mv);
   svg=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="direction:ltr">`;
   for(let i=0;i<=4;i++){const v=mv*i/4;svg+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--bd)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" style="fill:var(--mu);font-size:11px">${cp(v)}</text>`}
-  ks.forEach((k,i)=>{const x=pl+(W-pl)/ks.length*(i+.5),a=R[k]||0,c=C[k]||0;svg+=`<rect x="${x-bw-1}" y="${y(a)}" width="${bw}" height="${Hh-pb-y(a)}" rx="3" style="fill:var(--ok)"/><rect x="${x+1}" y="${y(c)}" width="${bw}" height="${Hh-pb-y(c)}" rx="3" style="fill:var(--pr)"/><text x="${x}" y="${Hh-8}" text-anchor="middle" style="fill:var(--mu);font-size:11px">${M?k.slice(5):k}</text>`});svg+='</svg>'}
+  ks.forEach((k,i)=>{const x=pl+(W-pl)/ks.length*(i+.5),a=R[k]||0,c=X(k);svg+=`<rect x="${x-bw-1}" y="${y(a)}" width="${bw}" height="${Hh-pb-y(a)}" rx="3" style="fill:var(--ok)"/><rect x="${x+1}" y="${y(c)}" width="${bw}" height="${Hh-pb-y(c)}" rx="3" style="fill:var(--dg)"/><text x="${x}" y="${Hh-8}" text-anchor="middle" style="fill:var(--mu);font-size:11px">${M?k.slice(5):k}</text>`});svg+='</svg>'}
  return `<div class="tb2 np"><div class="sg"><button data-a="rm" data-id="m" class="${M?'on':''}">شهري</button><button data-a="rm" data-id="y" class="${M?'':'on'}">سنوي</button></div>${M?`<div class="hr"><button class="ib sm" data-a="rm" data-id="p" aria-label="السنة السابقة">${ic('cr',16)}</button><b>${ry}</b><button class="ib sm" data-a="rm" data-id="n" aria-label="السنة التالية">${ic('cl',16)}</button></div>`:''}<span style="flex:1"></span><button data-a="print">${ic('printer',16)}طباعة / PDF</button></div>
-<div class="kp">${K('trend','var(--ok)','الإيرادات',m$(T[1]),cl(T[1]))}${K('briefcase','var(--wa)','أجور الموظفين',m$(T[2]))}${K('wallet',T[1]-T[2]<0?'var(--dg)':'var(--ok)','الصافي',m$(T[1]-T[2]),cl(T[1]-T[2]))}${K('cube','var(--mu)','مشاريع بدأت',T[0])}</div>
-<div class="pn"><h3>${M?'الإيرادات وأجور الموظفين حسب الشهر':'الإيرادات وأجور الموظفين حسب السنة'}</h3><div class="ft" style="margin-bottom:8px">${chip('الإيرادات','','1').replace('class="ch "','class="ch" style="--c:var(--ok)"')}${chip('أجور الموظفين','','1').replace('class="ch "','class="ch" style="--c:var(--pr)"')}</div>${svg}</div>
-<div class="pn"><h3>التفاصيل</h3>${tb(['الفترة','المشاريع','الإيرادات','أجور الموظفين','الصافي'],rows,1)}</div>
-<div class="cols"><div class="pn"><h3>طرق الدفع</h3>${bl(MT,'ok')}</div><div class="pn"><h3>أجور الموظفين</h3>${bl(SF)}</div><div class="pn"><h3>أعلى الزبائن</h3>${bl(CL)}</div></div>`}
+<div class="kp">${K('trend','var(--ok)','الإيرادات',m$(T[1]),cl(T[1]))}${K('receipt','var(--dg)','إجمالي المصروفات',m$(TE),'rd')}${K('wallet',TN<0?'var(--dg)':'var(--ok)','الصافي',m$(TN),cl(TN))}${K('cube','var(--mu)','مشاريع بدأت',T[0])}</div>
+<div class="pn"><h3>${M?'الإيرادات والمصروفات حسب الشهر':'الإيرادات والمصروفات حسب السنة'}</h3><div class="ft" style="margin-bottom:8px">${chip('الإيرادات','',1).replace('class="ch "','class="ch" style="--c:var(--ok)"')}${chip('المصروفات','',1).replace('class="ch "','class="ch" style="--c:var(--dg)"')}</div>${svg}</div>
+<div class="pn"><h3>التفاصيل</h3>${tb(['الفترة','المشاريع','الإيرادات','مصروفات المشاريع','مصروفات عامة','أجور وسحوبات','الصافي'],rows,1)}</div>
+<div class="cols"><div class="pn"><h3>الإيرادات حسب طريقة الدفع</h3>${bl(MT,'ok')}</div><div class="pn"><h3>المصروفات حسب الفئة</h3>${bl(EC,'rd')}</div><div class="pn"><h3>أجور وسحوبات الموظفين</h3>${bl(SF,'rd')}</div><div class="pn"><h3>أعلى الزبائن</h3>${bl(CL)}</div></div>`}
 function set(){const s=SY(),P=(i,t,b)=>`<div class="pn"><h3 style="display:flex;gap:8px;align-items:center">${ic(i,18)}${t}</h3>${b}</div>`;
  return `<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start">${P('briefcase','بيانات الشركة',COF())}${P('sliders','لون التطبيق',ACF())}${P('db','قاعدة البيانات',`<p class="mu" style="margin-top:0">${handle?'ملف على الجهاز: '+h(handle.name):'مخزّنة داخل المتصفح'}</p><div class="ac" style="flex-wrap:wrap"><button data-a="exp">${ic('download',16)}تصدير نسخة</button><label class="b">${ic('upload',16)}استيراد<input id="imp" type="file" hidden></label><button data-a="other">${ic('folder',16)}تغيير الموقع</button></div>`)}
 ${P('wallet','العملة',`<input id="cur" value="${h(cur())}" style="max-width:140px">`)}
@@ -304,8 +328,8 @@ function form(k,id,pre={}){const e=E[k],r=id?all(`SELECT * FROM ${k} WHERE id=?`
 $('#fm').onsubmit=e=>{e.preventDefault();const f=e.target,mi=[...f.querySelectorAll('[data-req]')].find(b=>!f.elements[b.dataset.n].value);if(mi){mi.classList.add('err');mi.focus();return}const k=f.dataset.k,id=f.dataset.id,d=Object.fromEntries(new FormData(f)),ks=Object.keys(d),v=ks.map(x=>d[x]===''?null:d[x]);
  id?run(`UPDATE ${k} SET ${ks.map(x=>x+'=?').join()} WHERE id=?`,[...v,id]):run(`INSERT INTO ${k}(${ks}) VALUES(${ks.map(()=>'?')})`,v);$('#dlg').close();render()};
 function del(k,id){if(!confirm('حذف السجل؟'))return;const b={clients:['projects','client_id'],staff:['assign','staff_id']}[k];
- if(b&&all(`SELECT 1 FROM ${b[0]} WHERE ${b[1]}=?`,[id]).length)return toast('لا يمكن الحذف: السجل مرتبط ببيانات أخرى');
- if(k=='projects'){db.run('DELETE FROM assign WHERE project_id=?',[id]);db.run('DELETE FROM payments WHERE project_id=?',[id])}
+ if(k=='staff'&&all('SELECT 1 FROM exp_staff WHERE staff_id=?',[id]).length)return toast('لا يمكن الحذف: السجل مرتبط ببيانات أخرى');if(b&&all(`SELECT 1 FROM ${b[0]} WHERE ${b[1]}=?`,[id]).length)return toast('لا يمكن الحذف: السجل مرتبط ببيانات أخرى');
+ if(k=='projects'){db.run('DELETE FROM assign WHERE project_id=?',[id]);db.run('DELETE FROM payments WHERE project_id=?',[id]);db.run('DELETE FROM exp_project WHERE project_id=?',[id])}
  run(`DELETE FROM ${k} WHERE id=?`,[id]);render()}
 /* ---------- events ---------- */
 document.onclick=e=>{const b=e.target.closest('[data-a],[data-v]');if(!b)return;if(b.dataset.v){view=b.dataset.v;render();scrollTo(0,0)}else act(b.dataset.a,b.dataset)};
