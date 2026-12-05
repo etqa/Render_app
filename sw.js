@@ -1,4 +1,4 @@
-const V='rpm-v11',A=['./','index.html','manifest.webmanifest','icon.svg'];
+const V='rpm-v13',A=['./','index.html','manifest.webmanifest','icon.svg'];
 const put=(r,n)=>{if(n.ok)caches.open(V).then(c=>c.put(r,n))};
 self.oninstall=e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(A)));self.skipWaiting()};
 self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim()));
