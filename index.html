@@ -17,9 +17,9 @@ nav{display:flex;flex-direction:column;gap:3px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:var(--mu);padding:11px 6px;border-radius:12px;font-weight:500;font-size:12.5px;text-align:center;line-height:1.3}
 nav button:hover{background:var(--sf2);color:var(--tx)}nav .on{background:var(--pt);color:var(--pr);font-weight:600}nav .mo{display:none}
 #wrap{margin-inline-start:136px}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 28px;background:var(--sf);border-bottom:1px solid var(--bd);box-shadow:0 2px 10px color-mix(in srgb,var(--pr) 7%,transparent)}header .chip,header .ib{background:var(--bg)}
 h1{margin:0;font-size:22px;font-weight:700}.hr{display:flex;align-items:center;gap:10px}
-main{padding:4px 28px 44px;width:100%}
+main{padding:18px 28px 44px;width:100%}
 button,.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:500;color:var(--tx);border:1px solid var(--bd);background:var(--sf);border-radius:11px;padding:8px 14px;cursor:pointer;margin:0}
 button:hover,.b:hover{background:var(--sf2)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
@@ -153,11 +153,12 @@ hr.fdv{border:0;border-top:2px solid color-mix(in srgb,var(--pr) 20%,var(--bd));
 .sch{background:color-mix(in srgb,var(--pr) 6%,var(--sf2));border:1px solid var(--bd);border-radius:12px;padding:10px;display:grid;gap:10px}.schh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}.schl{display:flex;align-items:center;gap:8px;color:var(--tx)}.schl svg{color:var(--pr)}
 .agadd{justify-self:center;border:1px solid var(--pr);color:var(--pr);border-radius:99px;background:transparent;font-weight:600}
 .inact{opacity:.72}.inact:hover{opacity:1}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card.mt{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px 10px;font-size:15px;cursor:pointer;min-height:112px}.mt .ti{width:54px;height:54px;border-radius:16px}
 @media(max-width:860px){
  #side{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-inline-end:0;border-top:1px solid var(--bd)}
  .brand{display:none}nav{flex-direction:row;width:100%}nav button{flex:1;flex-direction:column;gap:3px;font-size:11.5px;padding:7px 2px}
  nav button:not(.m):not(.mo){display:none}nav .mo{display:flex}
- #wrap{margin:0 0 78px}header{padding:12px 16px}main{padding:2px 16px 24px}#ts{bottom:92px}.hero .big{font-size:40px}}
+ #wrap{margin:0 0 78px}header{padding:12px 16px}main{padding:14px 16px 24px}#ts{bottom:92px}.hero .big{font-size:40px}}
 #side{overflow-y:auto}.brand b{font-size:15px}.wl{margin:6px 0 18px}.wl h2{margin:0;font-size:24px}.wl b{color:var(--pr)}
 .sw{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--sf);box-shadow:0 0 0 1px var(--bd)}.sw.on{box-shadow:0 0 0 2px var(--tx)}
 .prh{display:none}
@@ -449,14 +450,14 @@ function runSched(){const t=today();let n=0,ch=0;
 function sugPay(){const f=$('#fm');if(f.dataset.k!='assign')return;const s=f.elements.staff_id.value,p=f.elements.project_id.value,pay=f.elements.pay;if(!s||!p||!pay||(pay.value&&!pay.dataset.auto))return;
  const a=all("SELECT val FROM agreements WHERE staff_id=? AND atype='prj' AND vtype='pct' LIMIT 1",[s])[0],pr=all('SELECT cv FROM pv WHERE id=?',[p])[0];
  if(a&&pr&&pr.cv>0){pay.value=Math.round(pr.cv*a.val)/100;pay.dataset.auto=1}}
-const N=[['home','الرئيسية','home',1],['projects','المشاريع','cube',1],['payments','الدفعات','wallet',1],['exp','المصروفات','receipt'],['suppliers','الموردون','truck'],['rep','التقارير','chart',1],['clients','الزبائن','users'],['staff','الموظفون','briefcase'],['attend','الحضور','clock'],['assign','التكليفات','link'],['set','الإعدادات','sliders']];
+const N=[['home','الرئيسية','home',1],['clients','الزبائن','users',1],['projects','المشاريع','cube',1],['staff','الموظفون','briefcase',1],['payments','الدفعات','wallet'],['exp','المصروفات','receipt'],['suppliers','الموردون','truck'],['rep','التقارير','chart'],['attend','الحضور','clock'],['assign','التكليفات','link'],['set','الإعدادات','sliders']];
 /* ---------- views ---------- */
 function render(){if(!db)return;const mo=view=='more'||view=='sup'||N.some(n=>n[0]==view&&!n[3]);
  $('#nav').innerHTML=N.map(([k,l,i,m])=>`<button data-v="${k}" class="${m?'m ':''}${k==(view=='items'?'projects':view=='sup'?'suppliers':view)?'on':''}">${ic(i)}<span>${l}</span></button>`).join('')+`<button data-v="more" class="mo ${mo?'on':''}">${ic('grid')}<span>المزيد</span></button>`;
  $('#pt').textContent=view=='more'?'المزيد':view=='items'?'بنود ومراحل المشروع':view=='sup'?'كشف حساب المورد':N.find(n=>n[0]==view)[1];prHead();
  {const on=SY().on&&SY().url;$('#sync').className='chip '+(on?'net':'lc');$('#sync').innerHTML=on?ic('cloud',15)+'أونلاين':ic('db',15)+(handle?'ملف على الجهاز':'داخل المتصفح')}
  $('#main').innerHTML=view=='home'?home():view=='rep'?rep():view=='set'?set():view=='more'?more():view=='exp'?expView():view=='items'?itemsView():view=='sup'?supView():list(view)}
-const more=()=>`<div class="gr">${N.filter(n=>!n[3]).map(([k,l,i])=>`<button class="card" data-v="${k}" style="flex-direction:row;align-items:center;text-align:start;font-size:16px"><span class="ti">${ic(i,22)}</span><b>${l}</b></button>`).join('')}</div>`;
+const more=()=>`<div class="mg">${N.filter(n=>!n[3]).map(([k,l,i])=>`<button class="card mt" data-v="${k}"><span class="ti">${ic(i,26)}</span><b>${l}</b></button>`).join('')}</div>`;
 function list(k){const e=E[k],rows=all(typeof e.q=='function'?e.q():e.q),i=(N.find(n=>n[0]==k)||[0,0,'receipt'])[2];
  return `<div class="tb2"><button class="ib pr" data-a="add" data-e="${k}" aria-label="إضافة" title="إضافة">${ic('plus',18)}</button><div class="sr">${ic('search',18)}<input id="s" placeholder="بحث في ${e.t}…"></div><button class="ib pr" data-a="print" aria-label="طباعة" title="طباعة">${ic('printer',18)}</button></div><div class="gr">`+
  (rows.map(r=>`<div class="card${r.active===0?' inact':''}" data-t="${h(Object.values(r).join(' '))}">${e.r(r)}<div class="ac">${e.x?e.x(r):''}<span class="ig"><button class="ib sm" data-a="edit" data-e="${k}" data-id="${r.id}" aria-label="تعديل">${ic('edit',16)}</button><button class="ib sm dg" data-a="del" data-e="${k}" data-id="${r.id}" aria-label="حذف">${ic('trash',16)}</button></span></div></div>`).join('')||
