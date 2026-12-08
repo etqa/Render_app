@@ -188,7 +188,7 @@ dialog{padding:16px}dialog h3{margin-bottom:12px}dialog .ac{margin-top:12px}.box
 <div id="gate"><div class="box">جارٍ التحميل…</div></div><div id="ts" hidden></div>
 <script>
 const $=s=>document.querySelector(s),h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let db,SQL,handle,view='home',rm='m',ry=new Date().getFullYear(),tm;
+let db,SQL,handle,fileWritable=false,view='home',rm='m',ry=new Date().getFullYear(),tm;
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 cube:'<path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="m3.5 7.3 8.5 4.8 8.5-4.8M12 12.1v9.4"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.6 0 4 1.8 4 4.5"/>',
@@ -250,7 +250,7 @@ const all=(q,p=[])=>{const s=db.prepare(q);s.bind(p);const r=[];while(s.step())r
 const run=(q,p=[])=>{db.run(q,p);save()};
 const save=()=>{clearTimeout(tm);tm=setTimeout(persist,400)};
 async function persist(sync=true){const d=db.export();await idb('put','db',d);
- if(handle)try{const w=await handle.createWritable();await w.write(d);await w.close()}catch(e){toast('تعذّرت الكتابة في الملف — أعد فتح القاعدة من الإعدادات')}
+ if(handle&&fileWritable)try{const w=await handle.createWritable();await w.write(d);await w.close()}catch(e){fileWritable=false;toast('تعذّرت الكتابة في الملف — أعد فتح القاعدة من الإعدادات')}
  if(sync&&SY().on&&SY().url)push()}
 function open(d){db=d?new SQL.Database(d):new SQL.Database();db.run(S);migrate();runSched();$('#gate').hidden=true;persist(false);render();if(SY().on&&SY().url)pull(true)}
 /* ---------- gate ---------- */
@@ -260,15 +260,17 @@ const O=(a,i,t,s,p)=>`<button class="opt ${p?'p':''}" data-a="${a}"><span class=
 const setup=(note='')=>gate(`${note?`<p class="rd" style="text-align:center;margin:0 0 4px">${h(note)}</p>`:''}<p class="mu" style="text-align:center;margin:0 0 4px">أين تريد حفظ قاعدة البيانات؟</p>${FS?O('newf','folder','إنشاء ملف على هذا الجهاز','تختار المكان بنفسك ويُحفظ كل تعديل تلقائيًا',1)+O('openf','db','فتح ملف قاعدة بيانات','ملف .sqlite موجود مسبقًا'):''}${O('browser','globe','التخزين داخل المتصفح','بدون اختيار مكان، مع تصدير نسخ احتياطية',!FS)}<label class="opt"><span class="ti">${ic('upload',22)}</span><span><b>استيراد ملف</b><small>ارفع ملف .sqlite</small></span><input id="imp" type="file" hidden></label>${FS?'':'<p class="mu" style="text-align:center">هذا المتصفح لا يدعم اختيار مكان الملف.</p>'}`);
 async function boot(){try{SQL=await loadSQL()}catch(e){return gate('<p class=rd>تعذّر تحميل SQLite. ضع ملفات sql.js داخل المجلد lib/ أو تحقق من الاتصال.</p>')}
  handle=await idb('get','h');const d=await idb('get','db');
- if(handle)try{const b=await rd(handle);if(!b.length)throw Error('empty database');open(b);return}catch(e){return setup('تعذّر الوصول إلى قاعدة البيانات المحفوظة. اخترها مجددًا أو حدّد موقعًا آخر.')}
- if(d)try{open(d);return}catch(e){return setup('تعذّر فتح قاعدة البيانات المخزّنة داخل المتصفح.')}
+ if(handle)try{const p=handle.queryPermission?await handle.queryPermission({mode:'readwrite'}):'granted';if(p=='granted'){fileWritable=true;const b=await rd(handle);if(!b.length)throw Error('empty database');open(b);return}}catch(e){fileWritable=false}
+ // صلاحيات File System Access قد تُعاد إلى "طلب" بعد إغلاق المتصفح. النسخة المحلية تمنع ظهور شاشة الاختيار وفقدان العمل.
+ if(d)try{open(d);if(handle)toast('فُتحت النسخة المحلية المحفوظة؛ أعد ربط الملف عند الحاجة.');return}catch(e){return setup('تعذّر فتح قاعدة البيانات المخزّنة داخل المتصفح.')}
+ if(handle)return setup('يلزم منح صلاحية للملف المحفوظ أو اختيار قاعدة بيانات أخرى.')
  setup()}
 const rd=async f=>new Uint8Array(await(await f.getFile()).arrayBuffer());
-async function reopen(){try{if(await handle.requestPermission({mode:'readwrite'})!='granted')return;const b=await rd(handle);open(b.length?b:await idb('get','db'))}catch(e){toast('تعذّر فتح الملف')}}
+async function reopen(){try{if(await handle.requestPermission({mode:'readwrite'})!='granted')return;fileWritable=true;const b=await rd(handle);open(b.length?b:await idb('get','db'))}catch(e){fileWritable=false;toast('تعذّر فتح الملف')}}
 async function act(a,D,B){
- if(a=='newf')try{handle=await showSaveFilePicker({suggestedName:'projects.sqlite'});await idb('put','h',handle);open(db?db.export():null)}catch(e){}
- else if(a=='openf')try{[handle]=await showOpenFilePicker();await idb('put','h',handle);open(await rd(handle))}catch(e){}
- else if(a=='browser'){handle=null;await idb('put','h',null);open(db?db.export():await idb('get','db'))}
+ if(a=='newf')try{handle=await showSaveFilePicker({suggestedName:'projects.sqlite'});fileWritable=true;await idb('put','h',handle);open(db?db.export():null)}catch(e){}
+ else if(a=='openf')try{[handle]=await showOpenFilePicker();fileWritable=true;await idb('put','h',handle);open(await rd(handle))}catch(e){}
+ else if(a=='browser'){handle=null;fileWritable=false;await idb('put','h',null);open(db?db.export():await idb('get','db'))}
  else if(a=='reopen')reopen();else if(a=='other')setup();
  else if(a=='exp'){const u=URL.createObjectURL(new Blob([db.export()]));Object.assign(document.createElement('a'),{href:u,download:'projects.sqlite'}).click();setTimeout(()=>URL.revokeObjectURL(u),999)}
  else if(a=='push')push();else if(a=='force')push(true);else if(a=='pull')pull();
@@ -476,7 +478,7 @@ const N=[['home','الرئيسية','home',1],['clients','الزبائن','users
 function render(){if(!db)return;const mo=view=='more'||view=='sup'||N.some(n=>n[0]==view&&!n[3]);
  $('#nav').innerHTML=N.map(([k,l,i,m])=>`<button data-v="${k}" class="${m?'m ':''}${k==(view=='items'?'projects':view=='sup'?'suppliers':view)?'on':''}">${ic(i)}<span>${l}</span></button>`).join('')+`<button data-v="more" class="mo ${mo?'on':''}">${ic('grid')}<span>المزيد</span></button>`;
  $('#pt').textContent=view=='more'?'المزيد':view=='items'?'بنود ومراحل المشروع':view=='sassign'?'تكليفات الموظف':view=='sup'?'كشف حساب المورد':N.find(n=>n[0]==view)[1];prHead();
- {const on=SY().on&&SY().url;$('#sync').className='chip '+(on?'net':'lc');$('#sync').innerHTML=on?ic('cloud',15)+'أونلاين':ic('db',15)+(handle?'ملف على الجهاز':'داخل المتصفح')}
+ {const on=SY().on&&SY().url;$('#sync').className='chip '+(on?'net':'lc');$('#sync').innerHTML=on?ic('cloud',15)+'أونلاين':ic('db',15)+(handle&&fileWritable?'ملف على الجهاز':'داخل المتصفح')}
  $('#main').innerHTML=view=='home'?home():view=='rep'?rep():view=='set'?set():view=='more'?more():view=='exp'?expView():view=='items'?itemsView():view=='sassign'?staffAssignmentsView():view=='sup'?supView():list(view)}
 const more=()=>`<div class="mg">${N.filter(n=>!n[3]).map(([k,l,i])=>`<button class="card mt" data-v="${k}"><span class="ti">${ic(i,26)}</span><b>${l}</b></button>`).join('')}</div>`;
 function list(k){const e=E[k],rows=all(typeof e.q=='function'?e.q():e.q),i=(N.find(n=>n[0]==k)||[0,0,'receipt'])[2];
@@ -522,7 +524,7 @@ function set(){const s=SY(),tabs=[['company','بيانات الشركة','briefc
  company:COF(),
  appearance:ACF(),
  lists:LF(),
- database:`<p class="mu" style="margin-top:0">${handle?'ملف على الجهاز: '+h(handle.name):'مخزّنة داخل المتصفح'}</p><div class="ac" style="flex-wrap:wrap"><button data-a="exp">${ic('download',16)}تصدير نسخة</button><label class="b">${ic('upload',16)}استيراد<input id="imp" type="file" hidden></label><button data-a="other">${ic('folder',16)}تغيير الموقع</button></div>`,
+ database:`<p class="mu" style="margin-top:0">${handle?(fileWritable?'ملف على الجهاز: '+h(handle.name):'نسخة محلية محفوظة — أعد ربط الملف لمتابعة الحفظ فيه'):'مخزّنة داخل المتصفح'}</p><div class="ac" style="flex-wrap:wrap"><button data-a="exp">${ic('download',16)}تصدير نسخة</button><label class="b">${ic('upload',16)}استيراد<input id="imp" type="file" hidden></label>${handle&&!fileWritable?`<button data-a="reopen">${ic('folder',16)}إعادة ربط الملف</button>`:''}<button data-a="other">${ic('folder',16)}تغيير الموقع</button></div>`,
  sync:`<p class="mu" style="margin-top:0">انشر worker.js على Cloudflare ثم أدخل بياناته هنا.</p><label>رابط السيرفر<input id="sy-url" dir="ltr" value="${h(s.url||'')}" placeholder="https://name.account.workers.dev"></label><label>الرمز السري<input id="sy-tok" dir="ltr" type="password" value="${h(s.tok||'')}"></label><label style="display:flex;gap:8px;align-items:center"><input id="sy-on" type="checkbox" ${s.on?'checked':''}>تفعيل المزامنة التلقائية</label><div class="ac" style="flex-wrap:wrap"><button data-a="push">${ic('upload',16)}رفع</button><button data-a="pull">${ic('download',16)}سحب</button><button class="dg" data-a="force">رفع بالإجبار</button></div>`};
  if(!content[st])st='company';const active=tabs.find(x=>x[0]==st);return `<section class="settings-shell"><div class="settings-tabs" role="tablist" aria-label="أقسام الإعدادات">${tabs.map(([id,title,icon])=>`<button id="settings-tab-${id}" class="settings-tab ${id==st?'on':''}" role="tab" aria-selected="${id==st}" aria-controls="settings-panel-${id}" tabindex="${id==st?0:-1}" data-a="stab" data-id="${id}"><span>${title}</span>${ic(icon,20)}</button>`).join('')}</div><div id="settings-panel-${st}" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-${st}" tabindex="0"><h3>${ic(active[2],20)}${active[1]}</h3>${content[st]}</div></section>`}
 /* ---------- forms ---------- */
